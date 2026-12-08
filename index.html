@@ -1,1 +1,365 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=./VetCheck-local/"><title>VetCheck</title></head><body><p>Abrindo o VetCheck… <a href="./VetCheck-local/">Clique aqui se não redirecionar.</a></p></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VetCheck | UVet Metalúrgico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">V</div>
+      <div><b>VetCheck</b><small>UVet • Metalúrgico</small></div>
+    </div>
+
+    <div class="side-caption">SISTEMA INTERNO</div>
+    <button class="side-link active" id="navHome">⌂ &nbsp; Início</button>
+    <button class="side-link" id="navProtocols">▤ &nbsp; Protocolos veterinários</button>
+    <button class="side-link hidden" id="navAdmin">⚙ &nbsp; Administração</button>
+
+    <div class="side-bottom">● Armazenamento local neste computador</div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <div class="overline">CLÍNICA VETERINÁRIA • UNIDADE METALÚRGICO</div>
+        <h1 id="heading">Bem-vinda ao VetCheck</h1>
+      </div>
+      <div class="top-right">
+        <span id="dateNow"></span>
+        <button id="logout" class="quiet hidden">Sair</button>
+      </div>
+    </header>
+
+    <section id="loginScreen" class="login-wrap">
+      <div class="intro">
+        <span class="tag">ORGANIZAÇÃO DA EQUIPE</span>
+        <h2>Rotinas claras.<br><em>Equipe alinhada.</em></h2>
+        <p>Entre para consultar suas responsabilidades, registrar as atividades do expediente e acessar os protocolos internos.</p>
+        <div class="features">
+          <div><b>01</b> Checklists individuais</div>
+          <div><b>02</b> Histórico e relatórios</div>
+          <div><b>03</b> Protocolos veterinários</div>
+          <div><b>04</b> Administração local</div>
+        </div>
+      </div>
+
+      <form id="loginForm" class="panel login-panel">
+        <div class="panel-symbol">✳</div>
+        <h3>Acessar o VetCheck</h3>
+        <p>Selecione seu perfil e informe a senha local.</p>
+
+        <label for="person">Perfil</label>
+        <select id="person"></select>
+
+        <label for="pin">Senha de acesso</label>
+        <input id="pin" type="password" placeholder="Senha" required>
+
+        <button class="primary full" type="submit">Entrar <span>→</span></button>
+        <p class="hint" id="loginError" role="status"></p>
+        <p class="micro">Primeiro acesso administrativo: senha inicial configurada no sistema.</p>
+      </form>
+    </section>
+
+    <section id="appScreen" class="hidden">
+      <div class="welcome">
+        <div>
+          <div class="overline">ÁREA DE TRABALHO</div>
+          <h2 id="welcome"></h2>
+          <p id="subWelcome"></p>
+        </div>
+        <span id="roleBadge" class="role-badge"></span>
+      </div>
+
+      <!-- ÁREA DO FUNCIONÁRIO -->
+      <section id="employeeView">
+        <div class="section-title">
+          <div>
+            <div class="overline">ROTINA DO EXPEDIENTE</div>
+            <h3>Meu checklist</h3>
+          </div>
+          <span id="workDate" class="muted"></span>
+        </div>
+
+        <div id="checklist" class="checklist"></div>
+
+        <div class="notes panel">
+          <label for="notes">Observações / tarefas que ficaram pendentes</label>
+          <textarea id="notes" rows="3" placeholder="Descreva o que não foi realizado e o motivo..."></textarea>
+        </div>
+
+        <div class="action-row">
+          <span id="progressText" class="muted">0 de 0 concluídas</span>
+          <button id="saveChecklist" class="primary">Salvar checklist do dia</button>
+        </div>
+        <div id="saveStatus" class="status"></div>
+      </section>
+
+      <!-- ÁREA DE PROTOCOLOS: ACESSÍVEL A TODOS -->
+      <section id="protocolView" class="hidden">
+        <div class="section-title">
+          <div>
+            <div class="overline">BIBLIOTECA INTERNA</div>
+            <h3>Protocolos veterinários</h3>
+            <p class="muted">Consulte os materiais cadastrados e aprovados pela equipe veterinária.</p>
+          </div>
+        </div>
+
+        <div class="protocol-search panel">
+          <label for="protocolSearch">Pesquisar protocolos</label>
+          <input id="protocolSearch" type="search" placeholder="Digite o nome, espécie, categoria, doença ou palavra-chave...">
+          <div class="protocol-filters">
+            <select id="protocolCategoryFilter">
+              <option value="">Todas as categorias</option>
+            </select>
+            <select id="protocolSpeciesFilter">
+              <option value="">Todas as espécies</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="protocolList" class="protocol-list"></div>
+      </section>
+
+      <!-- ÁREA ADMINISTRATIVA -->
+      <section id="adminView" class="hidden">
+        <div class="section-title">
+          <div>
+            <div class="overline">CONTROLE INTERNO</div>
+            <h3>Administração</h3>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="tab active" data-tab="people">Funcionários e acessos</button>
+          <button class="tab" data-tab="tasks">Tarefas</button>
+          <button class="tab" data-tab="history">Histórico</button>
+          <button class="tab" data-tab="protocols">Protocolos</button>
+          <button class="tab" data-tab="settings">Configurações</button>
+        </div>
+
+        <div id="tab-people" class="tab-content">
+          <div class="section-title compact">
+            <h3>Equipe cadastrada</h3>
+            <button class="primary small" id="addPerson">+ Funcionário</button>
+          </div>
+          <div id="peopleList" class="people-list"></div>
+        </div>
+
+        <div id="tab-tasks" class="tab-content hidden">
+          <div class="section-title compact">
+            <h3>Editar tarefas por funcionário</h3>
+          </div>
+          <p class="muted">Defina em quais dias cada atividade deve aparecer. O checklist exibirá apenas as tarefas programadas para o dia atual. Tarefas antigas começam configuradas para todos os dias.</p>
+
+          <label for="taskPerson">Funcionário</label>
+          <select id="taskPerson"></select>
+
+          <div id="taskEditor" class="task-editor"></div>
+
+          <form id="newTaskForm" class="inline-form">
+            <input id="newTask" placeholder="Nova tarefa..." required>
+            <button class="primary small">Adicionar tarefa</button>
+          </form>
+        </div>
+
+        <div id="tab-history" class="tab-content hidden">
+          <div class="section-title compact">
+            <h3>Checklists salvos</h3>
+            <button class="secondary small" id="exportHistory">Exportar histórico (.json)</button>
+          </div>
+
+          <div id="historyList"></div>
+
+          <div class="monthly-report-section">
+            <div class="report-heading">
+              <div>
+                <div class="overline">ANÁLISE DE DESEMPENHO</div>
+                <h3>Relatório mensal da equipe</h3>
+                <p class="muted">Acompanhe tarefas concluídas, pendências e checklists não enviados por funcionário.</p>
+              </div>
+            </div>
+
+            <div class="report-controls panel">
+              <div>
+                <label for="reportMonth">Mês de referência</label>
+                <input id="reportMonth" type="month">
+              </div>
+              <button class="primary" id="generateReport">Gerar relatório</button>
+              <button class="secondary" id="downloadMonthlyPdf" disabled>Imprimir / salvar em PDF</button>
+            </div>
+
+            <div id="monthlyReport" aria-live="polite">
+              <div class="report-empty">Selecione o mês e clique em “Gerar relatório”.</div>
+            </div>
+
+            <p class="report-footnote">O desempenho de tarefas considera os checklists enviados. Dias sem registro aparecem separadamente como “Checklist não enviado”.</p>
+          </div>
+        </div>
+
+        <!-- CADASTRO E GERENCIAMENTO DE PROTOCOLOS -->
+        <div id="tab-protocols" class="tab-content hidden">
+          <div class="section-title compact">
+            <div>
+              <h3>Biblioteca de protocolos</h3>
+              <p class="muted">Cadastre, revise e organize os protocolos da clínica.</p>
+            </div>
+            <span class="role-badge">Acesso administrativo</span>
+          </div>
+
+          <div class="warning">
+            <b>Orientação importante</b>
+            <p>Os protocolos devem ser preenchidos e revisados por um médico-veterinário responsável. O VetCheck é uma ferramenta de organização e consulta, não substitui avaliação clínica, prescrição ou decisão profissional.</p>
+          </div>
+
+          <form id="protocolForm" class="panel protocol-form">
+            <div class="protocol-form-heading">
+              <div>
+                <div class="overline">CADASTRO DE CONTEÚDO</div>
+                <h3 id="protocolFormTitle">Adicionar novo protocolo</h3>
+              </div>
+              <span id="protocolEditingBadge" class="role-badge hidden">Editando protocolo</span>
+            </div>
+
+            <input type="hidden" id="protocolId">
+
+            <div class="protocol-form-grid">
+              <div class="span-2">
+                <label for="protocolName">Nome do protocolo *</label>
+                <input id="protocolName" required placeholder="Ex.: Protocolo de atendimento para otite">
+              </div>
+
+              <div>
+                <label for="protocolCategory">Categoria</label>
+                <input id="protocolCategory" list="protocolCategories" placeholder="Ex.: Dermatologia">
+                <datalist id="protocolCategories">
+                  <option value="Clínica geral">
+                  <option value="Dermatologia">
+                  <option value="Gastroenterologia">
+                  <option value="Cardiologia">
+                  <option value="Nefrologia">
+                  <option value="Neurologia">
+                  <option value="Ortopedia">
+                  <option value="Oftalmologia">
+                  <option value="Infectologia">
+                  <option value="Cirurgia">
+                  <option value="Anestesiologia">
+                  <option value="Emergência">
+                  <option value="Internação">
+                  <option value="Exames">
+                  <option value="Preventiva">
+                </datalist>
+              </div>
+
+              <div>
+                <label for="protocolSpecies">Espécie</label>
+                <select id="protocolSpecies">
+                  <option value="Cães e gatos">Cães e gatos</option>
+                  <option value="Cães">Cães</option>
+                  <option value="Gatos">Gatos</option>
+                  <option value="Outras espécies">Outras espécies</option>
+                  <option value="Não se aplica">Não se aplica</option>
+                </select>
+              </div>
+
+              <div class="span-2">
+                <label for="protocolKeywords">Palavras-chave</label>
+                <input id="protocolKeywords" placeholder="Separe por vírgulas. Ex.: ouvido, coceira, secreção">
+              </div>
+
+              <div class="span-2">
+                <label for="protocolObjective">Objetivo e aplicação</label>
+                <textarea id="protocolObjective" rows="3" placeholder="Descreva a finalidade e em quais situações o protocolo deve ser consultado."></textarea>
+              </div>
+
+              <div class="span-2">
+                <label for="protocolAssessment">Avaliação e sinais de atenção</label>
+                <textarea id="protocolAssessment" rows="4" placeholder="Descreva os pontos de avaliação, sinais clínicos e critérios de atenção definidos pelo veterinário."></textarea>
+              </div>
+
+              <div class="span-2">
+                <label for="protocolProcedures">Procedimentos e condutas aprovadas</label>
+                <textarea id="protocolProcedures" rows="4" placeholder="Registre o passo a passo e as condutas aprovadas pelo responsável técnico."></textarea>
+              </div>
+
+              <div class="span-2">
+                <label for="protocolMedications">Medicamentos e prescrições</label>
+                <textarea id="protocolMedications" rows="4" placeholder="Preencher somente conforme orientação e aprovação do médico-veterinário."></textarea>
+              </div>
+
+              <div class="span-2">
+                <label for="protocolCare">Cuidados e orientações ao tutor</label>
+                <textarea id="protocolCare" rows="4" placeholder="Orientações de cuidado, acompanhamento e comunicação com o tutor."></textarea>
+              </div>
+
+              <div class="span-2">
+                <label for="protocolAlerts">Alertas, contraindicações e retorno</label>
+                <textarea id="protocolAlerts" rows="4" placeholder="Registre contraindicações, situações que exigem reavaliação e orientações de retorno."></textarea>
+              </div>
+
+              <div>
+                <label for="protocolReviewer">Veterinário responsável pela revisão</label>
+                <input id="protocolReviewer" placeholder="Nome do médico-veterinário">
+              </div>
+
+              <div>
+                <label for="protocolReviewDate">Data da revisão</label>
+                <input id="protocolReviewDate" type="date">
+              </div>
+
+              <div class="span-2 protocol-approval">
+                <label class="approval-check">
+                  <input type="checkbox" id="protocolApproved">
+                  <span>Este protocolo foi revisado e aprovado pelo médico-veterinário responsável.</span>
+                </label>
+                <p class="micro">Marque somente após a revisão profissional. Protocolos não aprovados serão identificados como rascunhos.</p>
+              </div>
+            </div>
+
+            <div class="protocol-form-actions">
+              <button type="submit" class="primary" id="saveProtocol">Salvar protocolo</button>
+              <button type="button" class="secondary hidden" id="cancelProtocolEdit">Cancelar edição</button>
+            </div>
+          </form>
+
+          <div class="section-title compact">
+            <h3>Protocolos cadastrados</h3>
+            <span id="protocolAdminCount" class="muted">0 protocolos</span>
+          </div>
+          <div id="adminProtocolList" class="protocol-list"></div>
+        </div>
+
+        <div id="tab-settings" class="tab-content hidden">
+          <div class="panel settings-panel">
+            <h3>Senha administrativa</h3>
+            <p>Altere a senha local usada para entrar como administração.</p>
+            <form id="changeAdminPassword">
+              <label for="newAdminPassword">Nova senha</label>
+              <input id="newAdminPassword" type="password" minlength="6" required>
+              <button class="primary small">Salvar nova senha</button>
+            </form>
+          </div>
+
+          <div class="warning">
+            <b>Importante sobre os dados locais</b>
+            <p>Os registros ficam neste navegador e neste computador. Limpar os dados do navegador ou trocar de computador pode apagar ou deixar os registros indisponíveis. Use a cópia de segurança para guardar os dados.</p>
+          </div>
+
+          <button class="danger-button" id="backupAll">Baixar cópia de segurança completa</button>
+        </div>
+      </section>
+    </section>
+
+    <footer>VetCheck • Protótipo local • Não utilizar para dados clínicos sensíveis</footer>
+  </main>
+</div>
+
+<script src="src/app.js"></script>
+</body>
+</html>
